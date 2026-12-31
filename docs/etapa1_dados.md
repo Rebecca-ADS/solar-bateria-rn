@@ -37,7 +37,15 @@ A última coluna é hipótese deste projeto, a ser discutida na etapa 4.
 
 ## Validação
 
-- [ ] Os testes passam.
-- [ ] Há 0 linhas repetidas.
-- [ ] Novembro tem 1.440 meias horas por usina (30 dias × 48).
-- [ ] O Assú Sol foi identificado pelo nome e pelo ponto de conexão.
+- [x] Os testes passam (5 passed).
+- [x] Há 0 linhas repetidas.
+- [x] Novembro tem 1.440 meias horas por usina (30 dias × 48).
+- [x] O Assú Sol foi identificado pelo nome e pelo ponto de conexão: `Conj. Assu Sol`, código `CJU_RNASO`, ponto `ACU III 500 kV`.
+
+## Resultado de novembro de 2026
+
+| Usina | Gerou (MWh) | Cortado (MWh) | Corte |
+| --- | ---: | ---: | ---: |
+| Conj. Assu Sol | 128.095,6 | 48.059,5 | 27,3% |
+
+O Assú Sol foi a usina solar do RN com mais energia cortada no mês.
