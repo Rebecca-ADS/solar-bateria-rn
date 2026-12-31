@@ -54,6 +54,18 @@ def por_motivo(dados: pd.DataFrame) -> pd.DataFrame:
     return tabela.sort_values("corte_mwh", ascending=False, ignore_index=True)
 
 
+def motivo_por_mes(dados: pd.DataFrame) -> pd.DataFrame:
+    """Tabela cruzada: uma linha por mês, uma coluna por motivo, em MWh cortados."""
+    cortes = dados[dados["corte_mwh"] > 0]
+    tabela = cortes.pivot_table(
+        index="mes", columns="motivo", values="corte_mwh", aggfunc="sum", fill_value=0
+    )
+    # Meses sem nenhum corte também aparecem, com zero
+    tabela = tabela.reindex(sorted(dados["mes"].unique()), fill_value=0)
+    tabela.columns.name = None
+    return tabela.reset_index()
+
+
 def main() -> int:
     ano = sys.argv[1] if len(sys.argv) > 1 else config.MES_PADRAO[:4]
     meses = [f"{ano}-{numero:02d}" for numero in range(1, 13)]
@@ -72,6 +84,7 @@ def main() -> int:
 
     mensal = por_mes(dados)
     motivos = por_motivo(dados)
+    cruzada = motivo_por_mes(dados)
     total_geracao = mensal["geracao_mwh"].sum()
     total_corte = mensal["corte_mwh"].sum()
 
@@ -79,6 +92,7 @@ def main() -> int:
     opcoes = dict(index=False, sep=";", decimal=",", encoding="utf-8-sig")
     mensal.to_csv(config.PROCESSADOS / f"assu_sol_{ano}_por_mes.csv", **opcoes)
     motivos.to_csv(config.PROCESSADOS / f"assu_sol_{ano}_por_motivo.csv", **opcoes)
+    cruzada.to_csv(config.PROCESSADOS / f"assu_sol_{ano}_motivo_por_mes.csv", **opcoes)
 
     print(f"Assú Sol ({ID_ASSU_SOL}) em {ano}")
     if faltando:
@@ -87,6 +101,8 @@ def main() -> int:
     print(mensal.round(1).to_string(index=False))
     print("\nPor motivo do corte:")
     print(motivos.round(1).to_string(index=False))
+    print("\nMotivo do corte mês a mês (MWh):")
+    print(cruzada.round(0).to_string(index=False))
     print(
         f"\nTotal dos {len(mensal)} meses: gerou {total_geracao:,.0f} MWh, "
         f"cortado {total_corte:,.0f} MWh "
@@ -98,3 +114,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+    

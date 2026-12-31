@@ -49,3 +49,9 @@ def test_mes_que_falta_fica_de_fora(pastas, monkeypatch, capsys):
     assert "2026-03" in saida  # avisa os meses sem arquivo
     assert (pastas / "assu_sol_2026_por_mes.csv").exists()
     assert (pastas / "assu_sol_2026_por_motivo.csv").exists()
+def test_motivo_por_mes(pastas):
+    dados = anual.pd.concat([anual.ler_mes("2026-01"), anual.ler_mes("2026-02")])
+    cruzada = anual.motivo_por_mes(dados).set_index("mes")
+    assert cruzada.loc["2026-01", "ENE"] == pytest.approx(20)
+    assert cruzada.loc["2026-01", "CNF"] == 0  # janeiro não teve corte CNF
+    assert cruzada.loc["2026-02", "CNF"] == pytest.approx(40)  

@@ -26,7 +26,17 @@ Dados do ONS de janeiro a novembro de 2026 (dezembro ainda não publicado), só 
 | ENE: sobra de energia | 140.973 | 75,4% |
 | CNF: segurança da rede | 23.710 | 12,7% |
 | REL: equipamento externo | 22.176 | 11,9% |
+## Motivo mês a mês (meses com corte relevante)
 
+| Mês | CNF (rede) | ENE (sobra) | REL (equipamento) | Total |
+| --- | ---: | ---: | ---: | ---: |
+| set | 13.490 (18%) | 58.356 (77%) | 4.357 (6%) | 76.203 |
+| out | 9.539 (16%) | 46.663 (76%) | 5.245 (9%) | 61.448 |
+| nov | 514 (1%) | 35.099 (73%) | 12.447 (26%) | 48.060 |
+
+- A sobra de energia (ENE) foi o motivo principal nos três meses.
+- Os três motivos saltaram juntos em setembro: confirmar se foi mudança real ou de registro do ONS.
+- Em novembro, o REL subiu para 26%: possível manutenção de linha ou subestação perto do Assú.
 ## O que chama atenção
 
 - De janeiro a agosto, o corte ficou abaixo de 0,5% em todos os meses.
