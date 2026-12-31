@@ -16,8 +16,7 @@ Quanta energia o complexo solar Assú Sol deixou de gerar em 2026, e uma bateria
 O capítulo 4 traz um demonstrativo estimado, com e sem bateria. O resultado da Engie entra como contexto, porque a empresa não divulga um demonstrativo só do Assú Sol nos relatórios consultados.
 
 ## Etapas
-
-- [ ] 1. Conferir se o Assú Sol aparece nos dados do ONS (**em andamento**)
+- [x] 1. Conferir se o Assú Sol aparece nos dados do ONS (concluída: em novembro de 2026, 27,3% da geração possível foi cortada)
 - [ ] 2. Capítulos 1 e 2: energia cortada em 2026 e seus motivos
 - [ ] 3. Capítulo 3: juntar os cortes ao preço por hora
 - [ ] 4. Capítulo 4: simular três tamanhos de bateria e montar o demonstrativo
