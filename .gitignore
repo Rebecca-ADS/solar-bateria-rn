@@ -1,0 +1,7 @@
+dados/brutos/*
+dados/processados/*
+!**/.gitkeep
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
