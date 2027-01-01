@@ -54,3 +54,22 @@ Dados do ONS de janeiro a novembro de 2026 (dezembro ainda não publicado), só 
 - [x] Os testes passam (8 passed).
 - [x] Todos os meses estão completos (1.344 meias horas em fevereiro; 1.440 ou 1.488 nos demais).
 - [x] A soma dos motivos bate com o total cortado (186.859 MWh).
+## Investigação do salto de setembro (01/01/2027)
+
+Feita com `python -m src.diagnostico`, que soma mês a mês todas as colunas do ONS para o Assú Sol.
+
+| Mês | Gerou (MWh) | Referência: poderia gerar (MWh) | Meias horas com motivo de corte |
+| --- | ---: | ---: | ---: |
+| jan | 121.005 | 13.725 | 492 |
+| ago | 97.913 | 18.069 | 630 |
+| set | 106.600 | 179.541 | 636 |
+| out | 135.953 | 196.814 | 593 |
+| nov | 128.096 | 163.947 | 576 |
+
+- De janeiro a agosto, a geração de referência ficou abaixo da própria geração, o que é impossível se ela representasse a usina inteira. Por isso, o corte apurado deu perto de zero.
+- De setembro a novembro, a referência fica perto de geração + corte: os dados são consistentes.
+- O ONS registrou motivo de corte o ano todo (221 a 630 meias horas por mês).
+
+**Conclusão:** o salto de setembro vem, em grande parte, do cálculo do ONS. O total do ano está subestimado, e a base confiável para a etapa 4 são setembro a novembro.
+
+**Hipótese a confirmar:** em 2026, o ONS refez as funções de produtividade das usinas solares por causa da Portaria MME 140 (prazo final em 30/09/2026).
